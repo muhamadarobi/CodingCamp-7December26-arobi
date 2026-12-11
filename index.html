@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense &amp; Budget Visualizer</title>
+
+    <!-- Google Fonts: Source Serif 4 + Instrument Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+
+    <!-- App stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- App script -->
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body data-theme="light">
+    <div class="app">
+
+      <!-- ===== Header ===== -->
+      <header class="app-header">
+        <div class="app-header__cell app-header__brand">Expense &amp; Budget</div>
+        <div class="app-header__spacer"></div>
+        <div class="app-header__cell">
+          <button id="themeToggle" class="icon-btn" aria-label="Switch to dark mode">
+            <!-- Moon icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===== Hero / Balance Section ===== -->
+      <section class="hero" id="balanceSection">
+        <h1 class="hero__title">Expense<br>&amp; Budget</h1>
+
+        <div class="balance">
+          <p class="balance__label">Total Spending</p>
+          <p id="totalBalance" class="balance__figure"><span class="currency">Rp</span> 0</p>
+
+          <p id="limitStatus" class="pill pill--neutral">No limit set</p>
+
+          <p id="limitWarning" class="pill pill--warning" hidden>
+            <span class="pill__icon" aria-hidden="true">
+              <!-- Up-arrow icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+                   fill="none" stroke="currentColor" stroke-width="2.5"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"/>
+                <polyline points="5 12 12 5 19 12"/>
+              </svg>
+            </span>
+            Over budget by Rp 0
+          </p>
+
+          <div id="limitControls" class="limit-controls">
+            <label for="limitInput" class="visually-hidden">Spending limit (Rp)</label>
+            <input id="limitInput" class="field field--compact" type="number" min="1"
+                   placeholder="Set spending limit">
+            <button id="limitBtn" class="btn btn--ghost">Set limit</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Ledger (three columns) ===== -->
+      <main class="ledger">
+
+        <!-- Column 1: Input Form -->
+        <section class="ledger__col" id="formSection" aria-labelledby="formHeading">
+          <h2 id="formHeading" class="col-label">New expense</h2>
+          <form id="transactionForm" class="form" novalidate>
+            <div class="form__field">
+              <label for="itemName" class="field-label">Item name</label>
+              <input id="itemName" class="field" type="text" placeholder="e.g. Coffee">
+            </div>
+            <div class="form__field">
+              <label for="amount" class="field-label">Amount (Rp)</label>
+              <input id="amount" class="field field--figure" type="number" min="1" placeholder="25000">
+            </div>
+            <div class="form__field">
+              <label for="category" class="field-label">Category</label>
+              <select id="category" class="field" data-swatch>
+                <option value="">Select category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Fun">Fun</option>
+              </select>
+            </div>
+            <p id="formError" class="form__error" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary">Add expense</button>
+          </form>
+        </section>
+
+        <!-- Column 2: Chart + Step Bars -->
+        <section class="ledger__col" id="chartSection" aria-labelledby="chartHeading">
+          <h2 id="chartHeading" class="col-label">By category</h2>
+          <div class="chart-frame">
+            <canvas id="expenseChart" aria-label="Spending by category pie chart" role="img"></canvas>
+            <p id="chartEmpty" class="empty" hidden>No transactions yet</p>
+          </div>
+          <ol class="step-bars" id="categoryBars"></ol>
+        </section>
+
+        <!-- Column 3: Transaction List -->
+        <section class="ledger__col ledger__col--wide" id="listSection" aria-labelledby="listHeading">
+          <div class="col-head">
+            <h2 id="listHeading" class="col-label">Transactions</h2>
+            <label class="sort">
+              <span class="visually-hidden">Sort transactions</span>
+              <select id="sortSelect" class="field field--compact" data-align="end">
+                <option value="none">Default</option>
+                <option value="amount-asc">Amount ↑</option>
+                <option value="amount-desc">Amount ↓</option>
+                <option value="category">Category A–Z</option>
+              </select>
+            </label>
+          </div>
+          <ul id="transactionList" class="tx-list"></ul>
+          <p id="listEmpty" class="empty" hidden>No transactions recorded.</p>
+        </section>
+
+      </main>
+    </div>
+  </body>
+</html>

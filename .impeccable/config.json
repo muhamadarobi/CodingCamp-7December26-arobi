@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T01:57:09.129Z",
+        "reason": "Claude: hero 'Rp' is 0.55em of a clamp(2.25rem..) figure, measured 19.8-21.8px in browser; detector read static 16px base"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-11T01:57:09.334Z",
+        "reason": "Claude: incumbent font of the project's existing Dusk Ledger design system, predates this session; refinement preserves it"
+      }
+    ]
+  }
+}
